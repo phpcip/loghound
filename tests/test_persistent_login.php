@@ -386,22 +386,6 @@ return [
             lh_same(604800, Persistence::lifetime(['persistent_lifetime' => 604800]), 'a real value is honoured');
         },
 
-    'the form field is only taken as yes for a value that means yes' => static function (): void {
-        $before = $_POST;
-
-        foreach (['1', 'on', 'yes'] as $yes) {
-            $_POST = [Persistence::FIELD => $yes];
-            lh_true(Persistence::requested(), lh_show($yes) . ' means yes');
-        }
-        foreach (['0', '', 'off', 'no', 'true'] as $no) {
-            $_POST = [Persistence::FIELD => $no];
-            lh_false(Persistence::requested(), lh_show($no) . ' does not');
-        }
-        $_POST = [];
-        lh_false(Persistence::requested(), 'an absent checkbox does not');
-
-        $_POST = $before;
-    },
 
     'the Store refuses rather than half-writes when it cannot be locked' => static function (): void {
         $dir = lh_tmpdir('lhstore');

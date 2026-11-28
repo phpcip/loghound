@@ -93,8 +93,6 @@ final class Persistence
     /** The store inside var/. */
     public const STORE = 'persistent-logins.json';
 
-    /** The form field on the sign-in page. */
-    public const FIELD = 'remember';
 
     /**
      * Default lifetime: ten years, slid forward on every use.
@@ -155,13 +153,6 @@ final class Persistence
             self::DEFAULT_LIFETIME,
             self::DEFAULT_LIFETIME
         );
-    }
-
-    /** Did the sign-in form ask to be remembered? */
-    public static function requested(): bool
-    {
-        $value = $_POST[self::FIELD] ?? null;
-        return $value === '1' || $value === 'on' || $value === 'yes';
     }
 
     /** Is a persistent-login cookie present on this request? */
@@ -284,9 +275,11 @@ final class Persistence
                 $recent = self::freshlySuperseded($record);
 
                 $accepted = Security::equals($expected, $given);
+                $superseded = false;
                 foreach ($recent as $entry) {
                     if (Security::equals((string) $entry['h'], $given)) {
                         $accepted = true;
+                        $superseded = true;
                     }
                 }
 
@@ -305,6 +298,12 @@ final class Persistence
                     unset($tokens[$found]);
                     $data['tokens'] = $tokens;
                     return ['state' => 'expired', 'user' => '', 'cookie' => '', 'expires' => 0];
+                }
+
+                // a parallel request already rotated it: the browser keeps that response's cookie
+                if ($superseded && !Security::equals($expected, $given)) {
+                    $data['tokens'] = $tokens;
+                    return ['state' => 'ok', 'user' => $owner, 'cookie' => '', 'expires' => 0];
                 }
 
                 $next = bin2hex(random_bytes(32));
@@ -346,7 +345,9 @@ final class Persistence
         }
 
         if ($result['state'] === 'ok' && $result['user'] !== '') {
-            self::sendCookie((string) $result['cookie'], (int) $result['expires']);
+            if ($result['cookie'] !== '') {
+                self::sendCookie((string) $result['cookie'], (int) $result['expires']);
+            }
             return ['state' => 'ok', 'user' => (string) $result['user']];
         }
 

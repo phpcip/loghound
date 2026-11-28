@@ -2455,11 +2455,7 @@ final class Settings extends Controller implements JobHost, Sections
 
         echo '<h3>' . I18n::html('Stay signed in') . '</h3>';
         echo '<p class="muted">'
-            . I18n::html('The sign-in form offers a {strong} box. A browser that takes it is signed in with '
-                . '{strong2} — it survives closing the browser and restarting the machine, and it ends '
-                . 'only when somebody presses Sign out. Whoever has that browser profile has this panel. '
-                . 'Sessions that do not take it still expire after {minutes} idle and {minutes2} in total, '
-                . 'exactly as before.', ['strong' => '<strong>' . I18n::html('Stay signed in on this browser') . '</strong>', 'strong2' => '<strong>' . I18n::html('no idle timeout and no maximum session age') . '</strong>', 'minutes' => Security::esc(self::minutes((int) $this->cfg->get('auth.idle_timeout', 1800))), 'minutes2' => Security::esc(self::minutes((int) $this->cfg->get('auth.absolute_timeout', 43200)))])
+            . I18n::html('Every sign-in stays signed in on that browser, with {strong}: it survives closing the browser and restarting the machine, and it ends only when somebody presses Sign out.', ['strong' => '<strong>' . I18n::html('no idle timeout and no maximum session age') . '</strong>'])
             . '</p>';
 
         echo '<p>' . ($count === 0

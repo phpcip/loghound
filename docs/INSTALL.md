@@ -299,14 +299,13 @@ performed is a failed check.
 
 ### Stay signed in
 
-The sign-in form offers **Stay signed in on this browser**, off by default. A browser that
-takes it is signed in with **no idle timeout and no maximum session age**: the session
+Every sign-in stays signed in on that browser, with **no idle timeout and no maximum session age**: the session
 survives closing the browser, restarting the machine, and any amount of inactivity, and ends
 only when somebody presses Sign out.
 
 **What that costs, plainly:** whoever holds that browser profile has this panel,
-indefinitely. There is no timeout to save you from a lost laptop. Leave the box unticked on
-a shared or portable machine.
+indefinitely. There is no timeout to save you from a lost laptop. Press Sign out on a shared
+or portable machine.
 
 It is not just a long-lived cookie, because a long-lived cookie does not work: PHP deletes
 session files on a schedule of its own, and a cookie that outlives the file it names signs

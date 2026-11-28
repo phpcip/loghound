@@ -242,7 +242,7 @@ final class Login
 
         $user = is_string($_POST['user'] ?? null) ? $_POST['user'] : '';
         $pass = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
-        $remember = Persistence::requested();
+        $remember = true;
 
         if (!Security::verifyPassword($auth, $user, $pass)) {
             Security::loginFailure($ip, $auth, $varDir);
@@ -458,25 +458,6 @@ final class Login
         echo '<label for="password">' . I18n::html('Password') . '</label>';
         echo '<input type="password" id="password" name="password" size="28" '
             . 'autocomplete="current-password" required>';
-
-        /* THE SENTENCE STATES WHAT IS CONFIGURED, not what the default happens to be. It said
-           "with no timeout at all" and "stays signed in indefinitely" unconditionally, while
-           `auth.persistent_lifetime` can be set as low as a single day — so on an installation
-           that had tightened it, the form promised the opposite of what it would do. The
-           describedby is what connects the consequence to the control for a screen reader;
-           a paragraph merely sitting after a checkbox is not announced with it. */
-        $days = (int) floor(Persistence::lifetime((array) $this->cfg->get('auth', [])) / 86400);
-        $howLong = $days >= 3650
-            ? I18n::t('It does not expire on a clock: the only way back out is the Sign out button.')
-            : I18n::tn('It lasts {n} day on this installation, and the Sign out button ends it sooner.',
-                'It lasts {n} days on this installation, and the Sign out button ends it sooner.', $days);
-
-        echo '<label class="check"><input type="checkbox" id="remember" name="'
-            . Security::esc(Persistence::FIELD) . '" value="1" aria-describedby="remember-note">'
-            . '<span>' . I18n::html('Stay signed in on this browser') . '</span></label>';
-        echo '<p class="setup-widen" id="remember-note">' . I18n::html('Keeps you signed in after you close the browser '
-            . 'or restart the machine.') . ' ' . Security::esc($howLong) . ' ' . I18n::html('Whoever has this browser profile '
-            . 'is signed in to this panel, so leave it unticked on a shared or portable machine.') . '</p>';
 
         echo '<button type="submit" class="primary">' . I18n::html('Sign in') . '</button>';
         echo '</form>' . "\n";
