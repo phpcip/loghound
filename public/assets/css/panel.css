@@ -1746,9 +1746,11 @@ label.radio input, label.check input { margin-top: 4px; flex: none; accent-color
 }
 .foot .mono { font-family: var(--font-mono); }
 
-/* Responsive. Down to 400px, and the body never scrolls sideways at any width. */
+/* Responsive. Down to 400px, and the body never scrolls sideways at any width. The sidebar becomes a top block only
+   where the phone drawer exists (900px and under): above it the sidebar or its rail stays a column, so the rail's
+   icons can never stack down the middle of the screen. */
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
     .side {
         position: static;
         width: auto;
@@ -2612,9 +2614,9 @@ button.danger:hover { background: var(--bad); border-color: var(--bad); color: v
 
 .card { scroll-margin-top: calc(var(--lh-topbar-h, 0px) + var(--topbar-h) + 20px); }
 
-/* These mirror <main>'s own padding at the same two breakpoints (1000px, 620px). */
+/* These mirror <main>'s own padding at the same two breakpoints (900px, 620px). */
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
     .topbar { --nav-gutter: 20px; --nav-pull: 32px; }
 }
 
