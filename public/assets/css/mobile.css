@@ -288,6 +288,11 @@ table.visits td.visit-box { display: none; }
     .card-refresh,
     .expander { min-height: var(--lh-tap); }
 
+    /* IN A TABLE ROW THE OPENER KEEPS ITS 44px BUT NOT ITS HEIGHT IN THE LINE: a negative margin
+       as large as what the touch floor added, so the session time beside it stays on the row's
+       line instead of sinking under the date, the address and the status. */
+    td .rowopen { margin-top: calc((var(--lh-tap) - 28px) / -2); margin-bottom: calc((var(--lh-tap) - 28px) / -2); }
+
     /* A TICK BOX IS A TARGET TOO. Measured at 20x20 on every checkbox and radio in the panel.
        Most of them are wrapped in a `label.radio`/`label.check`, which has its own rule further
        down; this covers the ones that are not, so a checkbox added outside a label cannot land
